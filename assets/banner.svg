@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070a10" />
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="40%" stop-color="#a855f7" />
+      <stop offset="80%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+
+    <linearGradient id="glowGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="glowGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.75" stroke-opacity="0.6"/>
+    </pattern>
+
+    <style>
+      .glow-orb-1 {
+        animation: floatOrb1 14s ease-in-out infinite alternate;
+      }
+      .glow-orb-2 {
+        animation: floatOrb2 18s ease-in-out infinite alternate;
+      }
+      .cloud-pulse {
+        animation: pulseCloud 4s ease-in-out infinite alternate;
+      }
+      .dash-flow {
+        stroke-dasharray: 8 6;
+        animation: flowLine 25s linear infinite;
+      }
+      .pill-float {
+        animation: floatPill 6s ease-in-out infinite alternate;
+      }
+      .pill-float-reverse {
+        animation: floatPillRev 7s ease-in-out infinite alternate;
+      }
+
+      @keyframes flowLine {
+        from { stroke-dashoffset: 400; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes floatOrb1 {
+        0% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(60px, 30px) scale(1.15); }
+        100% { transform: translate(-40px, 50px) scale(0.9); }
+      }
+      @keyframes floatOrb2 {
+        0% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(-50px, -25px) scale(1.2); }
+        100% { transform: translate(40px, -40px) scale(0.95); }
+      }
+      @keyframes pulseCloud {
+        0% { opacity: 0.35; filter: drop-shadow(0 0 8px rgba(99,102,241,0.4)); }
+        100% { opacity: 0.7; filter: drop-shadow(0 0 20px rgba(168,85,247,0.8)); }
+      }
+      @keyframes floatPill {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-7px); }
+      }
+      @keyframes floatPillRev {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(7px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1200" height="420" fill="url(#bgGrad)" rx="16" />
+  <rect width="1200" height="420" fill="url(#grid)" rx="16" />
+
+  <!-- Animated Glowing Background Orbs -->
+  <g class="glow-orb-1">
+    <circle cx="200" cy="120" r="180" fill="url(#glowGrad1)" />
+  </g>
+  <g class="glow-orb-2">
+    <circle cx="1020" cy="300" r="220" fill="url(#glowGrad2)" />
+  </g>
+
+  <!-- Flowing Connection Lines (Abstract Cloud Network Architecture) -->
+  <g opacity="0.35" stroke="#60a5fa" stroke-width="1.5" fill="none">
+    <path class="dash-flow" d="M -20,210 Q 300,100 600,210 T 1220,210" />
+    <path class="dash-flow" d="M -20,130 Q 350,330 750,150 T 1220,290" stroke="#c084fc" />
+    <path class="dash-flow" d="M -20,320 Q 400,180 800,320 T 1220,130" stroke="#38bdf8" />
+  </g>
+
+  <!-- Animated Architecture Cloud Icon (Foreground Graphic) -->
+  <g transform="translate(560, 42)" class="cloud-pulse">
+    <path d="M50,40 A20,20 0 0,1 82,24 A26,26 0 0,1 126,30 A18,18 0 0,1 146,52 A16,16 0 0,1 140,70 L40,70 A16,16 0 0,1 50,40 Z" 
+          fill="none" stroke="url(#titleGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Node circles -->
+    <circle cx="65" cy="54" r="3.5" fill="#38bdf8" />
+    <circle cx="95" cy="44" r="3.5" fill="#a855f7" />
+    <circle cx="125" cy="54" r="3.5" fill="#ec4899" />
+    <line x1="65" y1="54" x2="95" y2="44" stroke="#a855f7" stroke-width="1.5" />
+    <line x1="95" y1="44" x2="125" y2="54" stroke="#ec4899" stroke-width="1.5" />
+  </g>
+
+  <!-- Central Title & Core Typography (Fully Legible in Foreground) -->
+  <g text-anchor="middle">
+    <!-- Super Header Badge -->
+    <rect x="440" y="125" width="320" height="28" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="600" y="144" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2">
+      ⚡ ENTERPRISE &amp; OPEN-SOURCE CLOUD IAC
+    </text>
+
+    <!-- Main Title -->
+    <text x="600" y="200" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">
+      Awesome Infrastructure As Code
+    </text>
+    <text x="600" y="244" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="0.5">
+      &amp; Cloud Orchestration
+    </text>
+
+    <!-- Subtitle / Tagline -->
+    <text x="600" y="286" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400">
+      The definitive landscape of IaC engines, TACOS, GitOps controllers, and configuration management tools
+    </text>
+  </g>
+
+  <!-- Interactive / Floating Visual Category Pills (Bottom row) -->
+  <g transform="translate(145, 332)">
+    <!-- Pill 1 -->
+    <g class="pill-float" transform="translate(0, 0)">
+      <rect width="165" height="38" rx="19" fill="#1e293b" stroke="#3b82f6" stroke-width="1.2" opacity="0.95"/>
+      <text x="82" y="24" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="12.5" font-weight="600" text-anchor="middle">🏗️ IaC Provisioners</text>
+    </g>
+
+    <!-- Pill 2 -->
+    <g class="pill-float-reverse" transform="translate(185, 0)">
+      <rect width="165" height="38" rx="19" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.2" opacity="0.95"/>
+      <text x="82" y="24" fill="#c4b5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="12.5" font-weight="600" text-anchor="middle">🌮 TACOS Platforms</text>
+    </g>
+
+    <!-- Pill 3 -->
+    <g class="pill-float" transform="translate(370, 0)">
+      <rect width="175" height="38" rx="19" fill="#1e293b" stroke="#ec4899" stroke-width="1.2" opacity="0.95"/>
+      <text x="87" y="24" fill="#f472b6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="12.5" font-weight="600" text-anchor="middle">☸️ Kubernetes &amp; GitOps</text>
+    </g>
+
+    <!-- Pill 4 -->
+    <g class="pill-float-reverse" transform="translate(565, 0)">
+      <rect width="165" height="38" rx="19" fill="#1e293b" stroke="#10b981" stroke-width="1.2" opacity="0.95"/>
+      <text x="82" y="24" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="12.5" font-weight="600" text-anchor="middle">⚙️ Config Management</text>
+    </g>
+
+    <!-- Pill 5 -->
+    <g class="pill-float" transform="translate(750, 0)">
+      <rect width="160" height="38" rx="19" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2" opacity="0.95"/>
+      <text x="80" y="24" fill="#fcd34d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="12.5" font-weight="600" text-anchor="middle">🛡️ Policy &amp; Security</text>
+    </g>
+  </g>
+</svg>
